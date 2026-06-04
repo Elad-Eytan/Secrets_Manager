@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Share Links - Secure Secrets Manager{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1><i class="bi bi-share"></i> Manage Share Links</h1>
+        <p class="text-muted">Secret: <strong>{{ secret.name }}</strong></p>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('frontend.create_share', secret_id=secret.id) }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> New Share Link
+        </a>
+    </div>
+</div>
+
+{% if shares %}
+<div class="row">
+    {% for share in shares %}
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-{{ 'danger' if not share.is_valid() else 'success' }}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong>
+                        {% if share.is_valid() %}
+                        <i class="bi bi-check-circle"></i> Active
+                        {% else %}
+                        <i class="bi bi-x-circle"></i> Expired/Limited
+                        {% endif %}
+                    </strong>
+                    <code class="text-white">{{ share.token[:8] }}...</code>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-6">Created:</dt>
+                    <dd class="col-6"><small>{{ share.created_at.strftime('%Y-%m-%d %H:%M') }}</small></dd>
+
+                    <dt class="col-6">Expires:</dt>
+                    <dd class="col-6">
+                        <small>
+                            {% if share.expiry_time > now %}
+                            {{ share.expiry_time.strftime('%Y-%m-%d %H:%M') }}
+                            {% else %}
+                            <span class="text-danger">Expired</span>
+                            {% endif %}
+                        </small>
+                    </dd>
+
+                    {% if share.access_limit %}
+                    <dt class="col-6">Access Limit:</dt>
+                    <dd class="col-6"><small>{{ share.access_count }}/{{ share.access_limit }}</small></dd>
+                    {% else %}
+                    <dt class="col-6">Access Limit:</dt>
+                    <dd class="col-6"><small>Unlimited</small></dd>
+                    {% endif %}
+
+                    {% if share.access_control %}
+                    <dt class="col-6">Password:</dt>
+                    <dd class="col-6">
+                        <small>{% if share.access_control.password_protected %}<span class="badge bg-warning">Protected</span>{% else %}None{% endif %}</small>
+                    </dd>
+
+                    <dt class="col-6">IP Whitelist:</dt>
+                    <dd class="col-6">
+                        <small>{% if share.access_control.ip_whitelist_enabled %}<span class="badge bg-info">Enabled</span>{% else %}Disabled{% endif %}</small>
+                    </dd>
+                    {% endif %}
+                </dl>
+
+                <div class="mt-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" value="{{ url_for('frontend.access_share', token=share.token, _external=True) }}" readonly>
+                        <button class="btn btn-outline-primary copy-btn" type="button" title="Copy link">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="btn-group w-100 mt-3" role="group">
+                    <a href="{{ url_for('frontend.share_analytics', share_id=share.id) }}" class="btn btn-sm btn-outline-info">
+                        <i class="bi bi-graph-up"></i> Analytics
+                    </a>
+                    <a href="{{ url_for('frontend.revoke_share', share_id=share.id) }}" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Revoke this share link? This cannot be undone.');">
+                        <i class="bi bi-trash"></i> Revoke
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center py-5">
+    <h5><i class="bi bi-inbox"></i> No Share Links</h5>
+    <p>No active or expired share links for this secret.</p>
+    <a href="{{ url_for('frontend.create_share', secret_id=secret.id) }}" class="btn btn-primary mt-3">
+        <i class="bi bi-plus-circle"></i> Create Share Link
+    </a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const input = this.previousElementSibling;
+        input.select();
+        document.execCommand('copy');
+        
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="bi bi-check"></i>';
+        setTimeout(() => { this.innerHTML = originalText; }, 2000);
+    });
+});
+</script>
+{% endblock %}

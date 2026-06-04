@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Create Share Link - Secure Secrets Manager{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="mb-4">
+                <i class="bi bi-share"></i> Create Share Link
+            </h1>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Sharing: <strong>{{ secret.name }}</strong></h5>
+                    <p class="text-muted">Configure how this secret can be shared and accessed</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        <h6 class="mb-3">Access Duration</h6>
+                        <div class="mb-3">
+                            <label for="expiry_hours" class="form-label">Expiry Hours *</label>
+                            <input type="number" class="form-control" id="expiry_hours" name="expiry_hours" 
+                                   value="1" min="1" max="168" required>
+                            <small class="form-text text-muted">How long the link stays active (1-168 hours)</small>
+                        </div>
+
+                        <h6 class="mb-3 mt-4">Access Limits</h6>
+                        <div class="mb-3">
+                            <label for="access_limit" class="form-label">Maximum Access Count</label>
+                            <input type="number" class="form-control" id="access_limit" name="access_limit" 
+                                   value="0" min="0">
+                            <small class="form-text text-muted">Maximum number of times this link can be accessed (0 = unlimited)</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Share Description</label>
+                            <textarea class="form-control" id="description" name="description" 
+                                      rows="2" placeholder="Internal note about this share"></textarea>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Security Note:</strong> Your link will be encrypted and time-limited.
+                            Recipients cannot modify access controls after creation.
+                        </div>
+
+                        <div class="d-grid gap-2 d-sm-flex">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-link"></i> Create Share Link
+                            </button>
+                            <a href="{{ url_for('frontend.manage_shares', secret_id=secret.id) }}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

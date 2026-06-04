@@ -1,0 +1,356 @@
+/* Main Styles for Secure Secrets Manager */
+
+:root {
+    --primary: #667eea;
+    --primary-dark: #764ba2;
+    --success: #48bb78;
+    --danger: #f56565;
+    --warning: #ed8936;
+    --info: #4299e1;
+    --light: #f7fafc;
+    --dark: #2d3748;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: linear-gradient(135deg, var(--dark) 0%, #1a202c 100%);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand i {
+    margin-right: 0.5rem;
+    color: var(--primary);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+/* Badges */
+.badge {
+    padding: 0.4rem 0.6rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.35rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+    border-left: 4px solid;
+}
+
+.alert-danger {
+    border-left-color: var(--danger);
+    background-color: #fff5f5;
+    color: #742a2a;
+}
+
+.alert-success {
+    border-left-color: var(--success);
+    background-color: #f0fff4;
+    color: #22543d;
+}
+
+.alert-warning {
+    border-left-color: var(--warning);
+    background-color: #fffaf0;
+    color: #7c2d12;
+}
+
+.alert-info {
+    border-left-color: var(--info);
+    background-color: #ebf8ff;
+    color: #2c5282;
+}
+
+/* Tables */
+.table {
+    border-collapse: collapse;
+}
+
+.table-hover tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f7fafc;
+}
+
+.table thead th {
+    border-bottom: 2px solid #e2e8f0;
+    font-weight: 600;
+    color: var(--dark);
+    padding: 1rem 0.75rem;
+}
+
+/* Dashboard Stats */
+.stat-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #718096;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Secret Cards */
+.secret-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.secret-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+}
+
+.secret-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Share Status Badge */
+.share-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.share-status.active {
+    background-color: #f0fff4;
+    color: #22543d;
+}
+
+.share-status.expired {
+    background-color: #fff5f5;
+    color: #742a2a;
+}
+
+/* Input Groups */
+.input-group {
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.input-group-text {
+    background-color: #edf2f7;
+    border: 1px solid #e2e8f0;
+}
+
+/* Copy Button Animation */
+.copy-btn {
+    transition: all 0.2s;
+}
+
+.copy-btn:active {
+    transform: scale(0.95);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        border-radius: 0.35rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Code blocks */
+code {
+    background-color: #edf2f7;
+    color: #2d3748;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+    font-family: 'Courier New', monospace;
+}
+
+pre code {
+    background-color: #2d3748;
+    color: #e2e8f0;
+    padding: 1rem;
+    display: block;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+/* Loading Spinner */
+.spinner-border {
+    border-width: 0.3rem;
+}
+
+/* Modal Enhancements */
+.modal-header {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-content {
+    border-radius: 0.5rem;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+/* Password Input */
+.password-field {
+    position: relative;
+}
+
+/*
+ * The password show/hide toggle is rendered as a Bootstrap input-group
+ * button, so it must stay in the normal flow of the input group (not be
+ * absolutely positioned, which would rip it out of the field and float it
+ * at the corner). We only restyle colours and keep it aligned with the input.
+ */
+.password-toggle {
+    cursor: pointer;
+    color: #718096;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
